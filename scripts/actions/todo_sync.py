@@ -9,7 +9,10 @@ TODO_FILE = Path("TODO.md")
 
 API_URL = "https://api.github.com"
 TOKEN = os.getenv("GH_TOKEN")
+if not TOKEN: raise RuntimeError("GH_TOKEN environment variable is not set.")
+
 REPOSITORY = os.getenv("GITHUB_REPOSITORY")
+if not REPOSITORY: raise RuntimeError("GITHUB_REPOSITORY environment variable is not set.")
 
 HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
