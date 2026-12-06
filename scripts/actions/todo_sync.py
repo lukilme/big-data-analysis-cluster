@@ -5,11 +5,6 @@ import requests
 from dataclasses import dataclass
 from pathlib import Path
 
-def get_authentication():
-    response = github_request("GET", "/user")
-    print(f"Authnenticated successfully"
-          f"{response["full_name"]}")
-
 TODO_FILE = Path("TODO.md")
 
 API_URL = "https://api.github.com"
@@ -215,6 +210,12 @@ def check_authentication():
     if response.status_code != 200: raise RuntimeError(f"GitHub authentication failed: {response.text}")
     print(f"Authenticated as: {response.json()['login']}")
 
+def get_authentication():
+    response = github_request("GET", "/user")
+    print(f"Authnenticated successfully"
+          f"{response["full_name"]}")
+
 if __name__ == "__main__":
+    get_authentication()
     check_authentication()
     synchronize()

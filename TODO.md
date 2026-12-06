@@ -9,3 +9,4 @@
 
 [ ] YARN.
 [ ] Hadoop
+[ ] HDFS
