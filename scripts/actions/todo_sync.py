@@ -12,7 +12,7 @@ TOKEN = os.getenv("GH_TOKEN")
 REPOSITORY = os.getenv("GITHUB_REPOSITORY")
 
 HEADERS = {
-    "Authorization": f"token {TOKEN}",
+    "Authorization": f"Bearer {TOKEN}",
     "Accept": "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
 }
@@ -197,5 +197,16 @@ def synchronize():
     persist_task_metadata(lines, tasks)
     print("[DONE] Synchronization completed.")
 
+def check_authentication():
+    response = requests.get(
+        f"{API_URL}/user",
+        headers=HEADERS,
+        timeout=30,
+    )
+    print(f"Authentication status: {response.status_code}")
+    if response.status_code != 200: raise RuntimeError(f"GitHub authentication failed: {response.text}")
+    print(f"Authenticated as: {response.json()['login']}")
+
 if __name__ == "__main__":
+    check_authentication()
     synchronize()
