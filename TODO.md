@@ -1,13 +1,11 @@
-# Big Data Cluster - ToDo
+# TODO
 
-## Base e fundação
+## Backend
 
-[X] Create a YML action for issse feature..
-[ ] complete the automation to-do feature..
+- [ ] Implementar autenticação
+- [ ] Criar testes de integração
+- [x] Configurar PostgreSQL
 
-## New Features
+## Frontend
 
-[ ] YARN.
-[ ] Hadoop
-[ ] HDFS
-[ ] Hive
+- [ ] Implementar dashboard de telemetria

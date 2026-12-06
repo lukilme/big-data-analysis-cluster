@@ -1,46 +1,50 @@
-name: automatic create issue for new append on file
+
+name: TODO Synchronization
+
 on:
-    push:
-        paths:
-        - 'TODO.md'
+  push:
+    paths:
+      - "TODO.md"
+
+  workflow_dispatch:
+
 permissions:
-    issues: write
-    contents: write
+  contents: write
+  issues: write
+
 concurrency:
-    group: synchronize-issue
-    cancel-in-progress: true
-    
+  group: todo-sync
+  cancel-in-progress: false
+
 jobs:
-    synchronize:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
-            
-            - name: Setup Python
-              uses: actions/setup-python@v5
-              with:
-                python-version: '3.12'
-                run: python -m pip install --upgrade pip
+  synchronize:
+    runs-on: ubuntu-latest
 
-            - name: Install dependencies
-              run: |
-                python -m pip install --upgrade pip
-                pip install requests
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-            - name: Synchronize TODO.md to issue
-              env:
-                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: python scripts/actions/todo_sync.py
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-            - name: Persist issue identifiers
-              run: |
-                if [[ -n "$(git status --porcelain TO-DO)" ]]; then
-                    git config user.name "github-actions[bot]"
-                    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Install dependencies
+        run: pip install requests
 
-                    git add TO-DO
-                    git commit -m "chore: synchronize TODO issue identifiers"
-                    git push
+      - name: Synchronize TODO
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/actions/todo_sync.py
 
-                fi
+      - name: Persist issue identifiers
+        run: |
+          if [[ -n "$(git status --porcelain TODO.md)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            git add TODO.md
+            git commit -m "chore: synchronize TODO issue identifiers"
+            git push
+          fi
