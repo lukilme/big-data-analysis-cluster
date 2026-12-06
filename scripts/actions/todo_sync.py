@@ -5,7 +5,7 @@ import requests
 from dataclasses import dataclass
 from pathlib import Path
 
-TODO_FILE = Path("TO-DO")
+TODO_FILE = Path("TODO")
 
 API_URL = "https://api.github.com"
 TOKEN = os.getenv("GH_TOKEN")
