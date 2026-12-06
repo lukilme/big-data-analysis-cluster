@@ -3,7 +3,6 @@ on:
     push:
         paths:
         - 'TODO.md'
-
 permissions:
     issues: write
     contents: write
