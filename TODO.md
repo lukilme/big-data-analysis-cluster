@@ -7,4 +7,4 @@
 
 ## New Features
 
-[ ] YARN
+[ ] YARN.
