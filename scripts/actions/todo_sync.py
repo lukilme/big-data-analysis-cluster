@@ -8,7 +8,7 @@ from pathlib import Path
 TODO_FILE = Path("TODO.md")
 
 API_URL = "https://api.github.com"
-TOKEN = os.getenv("GH_TOKEN")
+TOKEN = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
 if not TOKEN: raise RuntimeError("GH_TOKEN environment variable is not set.")
 
 REPOSITORY = os.getenv("GITHUB_REPOSITORY")
