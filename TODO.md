@@ -2,5 +2,5 @@
 
 ## Base e fundação
 
-[ ] testing
-[X] something
+[X] Create a YML action for issse feature
+[ ] complete the automation to-do feature
