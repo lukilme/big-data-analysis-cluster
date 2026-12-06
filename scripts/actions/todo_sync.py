@@ -201,19 +201,19 @@ def synchronize():
     print("[DONE] Synchronization completed.")
 
 def check_authentication():
-    response = requests.get(
-        f"{API_URL}/user",
-        headers=HEADERS,
-        timeout=30,
-    )
+    # response = requests.get(
+    #     f"{API_URL}/user",
+    #     headers=HEADERS,
+    #     timeout=30,
+    # )
+    response = github_request("GET", "/user")
     print(f"Authentication status: {response.status_code}")
     if response.status_code != 200: raise RuntimeError(f"GitHub authentication failed: {response.text}")
     print(f"Authenticated as: {response.json()['login']}")
 
 def get_authentication():
     response = github_request("GET", "/user")
-    print(f"Authnenticated successfully"
-          f"{response["full_name"]}")
+    print(f"Authenticated successfully as {response['full_name']}")
 
 if __name__ == "__main__":
     get_authentication()

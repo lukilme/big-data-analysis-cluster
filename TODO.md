@@ -10,3 +10,4 @@
 [ ] YARN.
 [ ] Hadoop
 [ ] HDFS
+[ ] Hive
