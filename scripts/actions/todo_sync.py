@@ -5,6 +5,11 @@ import requests
 from dataclasses import dataclass
 from pathlib import Path
 
+def get_authentication():
+    response = github_request("GET", "/user")
+    print(f"Authnenticated successfully"
+          f"{response["full_name"]}")
+
 TODO_FILE = Path("TODO.md")
 
 API_URL = "https://api.github.com"
